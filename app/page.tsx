@@ -55,7 +55,12 @@ function FadeIn({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-60px" });
-  const dirs = { up: { y: 30 }, down: { y: -30 }, left: { x: 30 }, right: { x: -30 } };
+  const dirs = {
+    up: { y: 30 },
+    down: { y: -30 },
+    left: { x: 30 },
+    right: { x: -30 },
+  };
 
   return (
     <motion.div
@@ -70,7 +75,13 @@ function FadeIn({
   );
 }
 
-function SectionLabel({ children, light }: { children: React.ReactNode; light?: boolean }) {
+function SectionLabel({
+  children,
+  light,
+}: {
+  children: React.ReactNode;
+  light?: boolean;
+}) {
   return (
     <span
       className={`inline-block text-[11px] font-semibold tracking-[0.15em] uppercase mb-4 ${
@@ -115,7 +126,11 @@ function Navbar() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <a href="#" className="flex items-center gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${SITE}/images/namee.png`} alt="D-Tech Solutions" className={`h-7 object-contain ${scrolled ? "brightness-0" : ""}`} />
+          <img
+            src={`${SITE}/images/namee.png`}
+            alt="D-Tech Solutions"
+            className={`h-7 object-contain ${scrolled ? "brightness-0" : ""}`}
+          />
         </a>
 
         <nav className="hidden md:flex items-center gap-1">
@@ -132,12 +147,18 @@ function Navbar() {
               {link.label}
             </a>
           ))}
-          <Button size="sm" className="ml-4 bg-amber-600 hover:bg-amber-700 text-white shadow-sm shadow-amber-600/20">
+          <Button
+            size="sm"
+            className="ml-4 bg-amber-600 hover:bg-amber-700 text-white shadow-sm shadow-amber-600/20"
+          >
             Get App
           </Button>
         </nav>
 
-        <button onClick={() => setMobileOpen(!mobileOpen)} className={`md:hidden p-2 ${scrolled ? "text-slate-700" : "text-white"}`}>
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className={`md:hidden p-2 ${scrolled ? "text-slate-700" : "text-white"}`}
+        >
           {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </div>
@@ -161,7 +182,9 @@ function Navbar() {
                   {link.label}
                 </a>
               ))}
-              <Button size="sm" className="mt-2 bg-amber-600 text-white w-full">Get App</Button>
+              <Button size="sm" className="mt-2 bg-amber-600 text-white w-full">
+                Get App
+              </Button>
             </div>
           </motion.div>
         )}
@@ -173,23 +196,40 @@ function Navbar() {
 // ─── Hero (centered) ─────────────────────────────────────────────
 function Hero() {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
   const y = useTransform(scrollYProgress, [0, 1], [0, 120]);
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center overflow-hidden pt-16">
+    <section
+      ref={ref}
+      className="relative min-h-screen flex items-center overflow-hidden pt-16"
+    >
       {/* Background image */}
       <div className="absolute inset-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/hero-bg.webp" alt="" className="w-full h-full object-cover" />
+        <img
+          src="/hero-bg.webp"
+          alt=""
+          className="w-full h-full object-cover"
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/70 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent" />
       </div>
 
-      <motion.div style={{ y, opacity }} className="relative max-w-6xl mx-auto px-4 sm:px-6 w-full">
+      <motion.div
+        style={{ y, opacity }}
+        className="relative max-w-6xl mx-auto px-4 sm:px-6 w-full"
+      >
         <div className="max-w-xl">
-          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+          >
             <span className="inline-flex items-center gap-2 text-[12px] font-medium tracking-wide text-amber-300 uppercase">
               <span className="size-1.5 rounded-full bg-amber-400" />
               Smart Metering
@@ -203,7 +243,11 @@ function Hero() {
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
+            transition={{
+              duration: 0.6,
+              delay: 0.1,
+              ease: [0.25, 0.1, 0.25, 1],
+            }}
             className="mt-6 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-white"
           >
             Smart Metering &<br />
@@ -218,7 +262,8 @@ function Hero() {
           >
             D-Tech Solutions provides installation and maintenance of prepaid &
             postpaid meters with 24×7 AMC support, live dashboard monitoring and
-            reliable field service, offering a wide range of products and services.
+            reliable field service, offering a wide range of products and
+            services.
           </motion.p>
 
           <motion.div
@@ -227,10 +272,17 @@ function Hero() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="mt-10 flex flex-wrap gap-3"
           >
-            <Button size="lg" className="gap-2 px-7 h-12 text-sm bg-amber-600 hover:bg-amber-700 text-white shadow-lg shadow-amber-600/30">
+            <Button
+              size="lg"
+              className="gap-2 px-7 h-12 text-sm bg-amber-600 hover:bg-amber-700 text-white shadow-lg shadow-amber-600/30"
+            >
               Explore Our Services <ArrowRight className="size-3.5" />
             </Button>
-            <Button variant="outline" size="lg" className="px-7 h-12 text-sm border-white/25 text-white hover:bg-white/10 bg-transparent">
+            <Button
+              variant="outline"
+              size="lg"
+              className="px-7 h-12 text-sm border-white/25 text-white hover:bg-white/10 bg-transparent"
+            >
               Get a Quotation
             </Button>
           </motion.div>
@@ -242,7 +294,10 @@ function Hero() {
             className="mt-10 flex flex-wrap gap-2"
           >
             {["IS:13779", "Since 2017", "Prepaid", "Postpaid"].map((tag) => (
-              <span key={tag} className="text-[11px] font-medium text-amber-200/80 bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full border border-white/15">
+              <span
+                key={tag}
+                className="text-[11px] font-medium text-amber-200/80 bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full border border-white/15"
+              >
                 {tag}
               </span>
             ))}
@@ -255,14 +310,30 @@ function Hero() {
 
 // ─── Stats ───────────────────────────────────────────────────────
 const stats = [
-  { end: 9, prefix: "", suffix: "+", unit: "Years", sub: "Engineering Heritage" },
+  {
+    end: 9,
+    prefix: "",
+    suffix: "+",
+    unit: "Years",
+    sub: "Engineering Heritage",
+  },
   { end: 2017, prefix: "", suffix: "", unit: "", sub: "Smart Metering Since" },
   { end: 70900, prefix: "", suffix: "+", unit: "", sub: "Active Homes" },
   { end: 1056, prefix: "₹", suffix: " Cr+", unit: "", sub: "Bills Managed" },
   { end: 1009, prefix: "", suffix: " MW", unit: "", sub: "Power Distributed" },
 ];
 
-function CountUp({ end, prefix = "", suffix = "", duration = 2 }: { end: number; prefix?: string; suffix?: string; duration?: number }) {
+function CountUp({
+  end,
+  prefix = "",
+  suffix = "",
+  duration = 2,
+}: {
+  end: number;
+  prefix?: string;
+  suffix?: string;
+  duration?: number;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-50px" });
   const [count, setCount] = useState(0);
@@ -281,8 +352,15 @@ function CountUp({ end, prefix = "", suffix = "", duration = 2 }: { end: number;
     requestAnimationFrame(step);
   }, [inView, end, duration]);
 
-  const formatted = end >= 1000 ? count.toLocaleString("en-IN") : count.toString();
-  return <span ref={ref}>{prefix}{formatted}{suffix}</span>;
+  const formatted =
+    end >= 1000 ? count.toLocaleString("en-IN") : count.toString();
+  return (
+    <span ref={ref}>
+      {prefix}
+      {formatted}
+      {suffix}
+    </span>
+  );
 }
 
 function Stats() {
@@ -294,7 +372,11 @@ function Stats() {
             <FadeIn key={s.sub} delay={i * 0.06} className="text-center">
               <div className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
                 <CountUp end={s.end} prefix={s.prefix} suffix={s.suffix} />
-                {s.unit && <span className="text-sm font-normal text-amber-600 ml-1">{s.unit}</span>}
+                {s.unit && (
+                  <span className="text-sm font-normal text-amber-600 ml-1">
+                    {s.unit}
+                  </span>
+                )}
               </div>
               <div className="mt-1 text-[13px] text-slate-500">{s.sub}</div>
             </FadeIn>
@@ -307,11 +389,36 @@ function Stats() {
 
 // ─── Services — Vertical Scroll with Text Change ────────────────
 const services = [
-  { icon: Users, title: "Housing Societies & RWA", description: "Eliminates billing disputes. Smart metering for accurate billing in residential complexes and welfare associations." },
-  { icon: Building2, title: "Builders & Developers", description: "BIS-certified smart meters for residential and commercial projects with seamless integration." },
-  { icon: Factory, title: "Industries & Factories", description: "Three-phase metering, DG tracking and live energy monitoring for industrial-scale operations." },
-  { icon: Wrench, title: "Contractors & Integrators", description: "Reliable meters, reseller pricing, and comprehensive installation support for channel partners." },
-  { icon: Landmark, title: "Government & Utilities", description: "BIS/ISO certified smart metering solutions for large-scale government and utility deployments." },
+  {
+    icon: Users,
+    title: "Housing Societies & RWA",
+    description:
+      "Eliminates billing disputes. Smart metering for accurate billing in residential complexes and welfare associations.",
+  },
+  {
+    icon: Building2,
+    title: "Builders & Developers",
+    description:
+      "BIS-certified smart meters for residential and commercial projects with seamless integration.",
+  },
+  {
+    icon: Factory,
+    title: "Industries & Factories",
+    description:
+      "Three-phase metering, DG tracking and live energy monitoring for industrial-scale operations.",
+  },
+  {
+    icon: Wrench,
+    title: "Contractors & Integrators",
+    description:
+      "Reliable meters, reseller pricing, and comprehensive installation support for channel partners.",
+  },
+  {
+    icon: Landmark,
+    title: "Government & Utilities",
+    description:
+      "BIS/ISO certified smart metering solutions for large-scale government and utility deployments.",
+  },
 ];
 
 function Services() {
@@ -330,9 +437,11 @@ function Services() {
           }
         });
       },
-      { root: null, rootMargin: "-40% 0px -40% 0px", threshold: 0 }
+      { root: null, rootMargin: "-40% 0px -40% 0px", threshold: 0 },
     );
-    container.querySelectorAll("[data-index]").forEach((el) => observer.observe(el));
+    container
+      .querySelectorAll("[data-index]")
+      .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
@@ -345,7 +454,8 @@ function Services() {
             Find Your Solutions
           </h2>
           <p className="mt-3 text-base text-slate-500 max-w-lg">
-            Every sector has different needs. We have built specific solutions for each.
+            Every sector has different needs. We have built specific solutions
+            for each.
           </p>
         </FadeIn>
 
@@ -384,7 +494,9 @@ function Services() {
                   <div
                     key={i}
                     className={`h-1 rounded-full transition-all duration-300 ${
-                      i === activeIndex ? "w-8 bg-amber-600" : "w-3 bg-amber-200"
+                      i === activeIndex
+                        ? "w-8 bg-amber-600"
+                        : "w-3 bg-amber-200"
                     }`}
                   />
                 ))}
@@ -407,16 +519,22 @@ function Services() {
                 <div className="flex items-start gap-4">
                   <div
                     className={`size-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
-                      i === activeIndex ? "bg-amber-600 text-white shadow-sm shadow-amber-600/30" : "bg-slate-100 text-slate-400"
+                      i === activeIndex
+                        ? "bg-amber-600 text-white shadow-sm shadow-amber-600/30"
+                        : "bg-slate-100 text-slate-400"
                     }`}
                   >
                     <s.icon className="size-4" />
                   </div>
                   <div>
-                    <h3 className={`text-[15px] font-semibold transition-colors ${i === activeIndex ? "text-amber-900" : "text-slate-900"}`}>
+                    <h3
+                      className={`text-[15px] font-semibold transition-colors ${i === activeIndex ? "text-amber-900" : "text-slate-900"}`}
+                    >
                       {s.title}
                     </h3>
-                    <p className="text-[13px] text-slate-500 leading-relaxed mt-1">{s.description}</p>
+                    <p className="text-[13px] text-slate-500 leading-relaxed mt-1">
+                      {s.description}
+                    </p>
                     <span className="lg:hidden inline-flex items-center gap-1 mt-3 text-[13px] font-medium text-amber-600">
                       Learn More <ChevronRight className="size-3.5" />
                     </span>
@@ -433,10 +551,14 @@ function Services() {
 
 // ─── Animated Line Chart ─────────────────────────────────────────
 const chartData = [
-  { hour: "00h", value: 12 }, { hour: "04h", value: 8 },
-  { hour: "08h", value: 15 }, { hour: "12h", value: 28 },
-  { hour: "16h", value: 45 }, { hour: "18h", value: 58 },
-  { hour: "20h", value: 42 }, { hour: "22h", value: 35 },
+  { hour: "00h", value: 12 },
+  { hour: "04h", value: 8 },
+  { hour: "08h", value: 15 },
+  { hour: "12h", value: 28 },
+  { hour: "16h", value: 45 },
+  { hour: "18h", value: 58 },
+  { hour: "20h", value: 42 },
+  { hour: "22h", value: 35 },
   { hour: "24h", value: 30 },
 ];
 
@@ -456,8 +578,12 @@ function AnimatedChart() {
     return () => clearInterval(interval);
   }, [inView]);
 
-  const W = 400, H = 200, PX = 40, PY = 20;
-  const plotW = W - PX * 2, plotH = H - PY * 2;
+  const W = 400,
+    H = 200,
+    PX = 40,
+    PY = 20;
+  const plotW = W - PX * 2,
+    plotH = H - PY * 2;
   const maxVal = 65;
 
   const points = chartData.map((d, i) => ({
@@ -465,13 +591,15 @@ function AnimatedChart() {
     y: PY + plotH - (d.value / maxVal) * plotH,
   }));
 
-  const linePath = points.map((p, i) => {
-    if (i === 0) return `M ${p.x} ${p.y}`;
-    const prev = points[i - 1];
-    const cpx1 = prev.x + (p.x - prev.x) * 0.4;
-    const cpx2 = p.x - (p.x - prev.x) * 0.4;
-    return `C ${cpx1} ${prev.y}, ${cpx2} ${p.y}, ${p.x} ${p.y}`;
-  }).join(" ");
+  const linePath = points
+    .map((p, i) => {
+      if (i === 0) return `M ${p.x} ${p.y}`;
+      const prev = points[i - 1];
+      const cpx1 = prev.x + (p.x - prev.x) * 0.4;
+      const cpx2 = p.x - (p.x - prev.x) * 0.4;
+      return `C ${cpx1} ${prev.y}, ${cpx2} ${p.y}, ${p.x} ${p.y}`;
+    })
+    .join(" ");
 
   const areaPath = `${linePath} L ${points[points.length - 1].x} ${PY + plotH} L ${points[0].x} ${PY + plotH} Z`;
 
@@ -481,7 +609,9 @@ function AnimatedChart() {
     <div ref={ref} className="rounded-xl border border-amber-100 bg-white p-4">
       <div className="flex items-center justify-between mb-3">
         <div>
-          <div className="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Live Consumption · Meter DT-TP-05</div>
+          <div className="text-[10px] uppercase tracking-wider text-slate-400 font-medium">
+            Live Consumption · Meter DT-TP-05
+          </div>
           <div className="text-2xl font-bold text-slate-900 mt-0.5">
             <motion.span
               key={currentValue}
@@ -499,13 +629,33 @@ function AnimatedChart() {
           LIVE
         </div>
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ overflow: "visible" }}>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="w-full"
+        style={{ overflow: "visible" }}
+      >
         {yTicks.map((tick) => {
           const y = PY + plotH - (tick / maxVal) * plotH;
           return (
             <g key={tick}>
-              <line x1={PX} y1={y} x2={W - PX} y2={y} stroke="#e2e8f0" strokeWidth={0.5} strokeDasharray="4 3" />
-              <text x={PX - 8} y={y + 3} textAnchor="end" fontSize={9} fill="#94a3b8">{tick}</text>
+              <line
+                x1={PX}
+                y1={y}
+                x2={W - PX}
+                y2={y}
+                stroke="#e2e8f0"
+                strokeWidth={0.5}
+                strokeDasharray="4 3"
+              />
+              <text
+                x={PX - 8}
+                y={y + 3}
+                textAnchor="end"
+                fontSize={9}
+                fill="#94a3b8"
+              >
+                {tick}
+              </text>
             </g>
           );
         })}
@@ -582,7 +732,10 @@ function AnimatedDiagram() {
   ];
 
   return (
-    <div ref={ref} className="rounded-xl border border-amber-100 bg-gradient-to-br from-slate-50 to-amber-50/30 p-5">
+    <div
+      ref={ref}
+      className="rounded-xl border border-amber-100 bg-gradient-to-br from-slate-50 to-amber-50/30 p-5"
+    >
       <div className="grid grid-cols-3 gap-3 items-center min-h-[220px]">
         {/* Left column - Meters + Modem */}
         <div className="flex flex-col items-center gap-3">
@@ -597,7 +750,9 @@ function AnimatedDiagram() {
               <div className="size-14 rounded-xl bg-white border border-amber-100 shadow-sm flex items-center justify-center">
                 <item.icon className="size-6 text-slate-700" />
               </div>
-              <span className="text-[10px] font-medium text-slate-600 text-center leading-tight">{item.label}</span>
+              <span className="text-[10px] font-medium text-slate-600 text-center leading-tight">
+                {item.label}
+              </span>
             </motion.div>
           ))}
         </div>
@@ -612,7 +767,9 @@ function AnimatedDiagram() {
             <div className="size-16 rounded-2xl bg-amber-600 shadow-lg shadow-amber-600/20 flex items-center justify-center">
               <Cloud className="size-8 text-white" />
             </div>
-            <span className="text-[10px] font-semibold text-amber-700 text-center leading-tight">D-TECH Cloud</span>
+            <span className="text-[10px] font-semibold text-amber-700 text-center leading-tight">
+              D-TECH Cloud
+            </span>
           </motion.div>
           {/* Animated data flow lines */}
           <motion.div
@@ -625,7 +782,9 @@ function AnimatedDiagram() {
               <motion.div
                 key={i}
                 className="size-1.5 rounded-full bg-amber-400"
-                animate={inView ? { y: [0, -8, 0], opacity: [0.3, 1, 0.3] } : {}}
+                animate={
+                  inView ? { y: [0, -8, 0], opacity: [0.3, 1, 0.3] } : {}
+                }
                 transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.3 }}
               />
             ))}
@@ -644,7 +803,9 @@ function AnimatedDiagram() {
               <div className="size-14 rounded-xl bg-white border border-amber-100 shadow-sm flex items-center justify-center">
                 <item.icon className="size-6 text-slate-700" />
               </div>
-              <span className="text-[10px] font-medium text-slate-600 text-center leading-tight">{item.label}</span>
+              <span className="text-[10px] font-medium text-slate-600 text-center leading-tight">
+                {item.label}
+              </span>
             </motion.div>
           ))}
         </div>
@@ -672,7 +833,10 @@ function AnimatedDiagram() {
 // ─── Features ────────────────────────────────────────────────────
 function Features() {
   return (
-    <section id="about" className="py-14 sm:py-24 bg-gradient-to-b from-amber-50/50 to-white">
+    <section
+      id="about"
+      className="py-14 sm:py-24 bg-gradient-to-b from-amber-50/50 to-white"
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <FadeIn>
           <SectionLabel>Why D-Tech?</SectionLabel>
@@ -680,7 +844,8 @@ function Features() {
             Benefits Of Smart Metering
           </h2>
           <p className="mt-3 text-base text-slate-500 max-w-lg">
-            Intelligent energy management with reliable monitoring, automation and seamless connectivity.
+            Intelligent energy management with reliable monitoring, automation
+            and seamless connectivity.
           </p>
         </FadeIn>
 
@@ -690,14 +855,24 @@ function Features() {
               <div className="size-10 rounded-xl bg-amber-50 flex items-center justify-center mb-5">
                 <Activity className="size-5 text-amber-600" />
               </div>
-              <h3 className="text-lg font-semibold text-slate-900 mb-2">Real-Time Smart Dashboard</h3>
+              <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                Real-Time Smart Dashboard
+              </h3>
               <p className="text-[13px] text-slate-500 leading-relaxed mb-6">
-                Monitor every smart meter in real time through a centralized dashboard with live consumption,
-                balance, recharge history, alerts and complete customer insights.
+                Monitor every smart meter in real time through a centralized
+                dashboard with live consumption, balance, recharge history,
+                alerts and complete customer insights.
               </p>
               <div className="space-y-2 mb-6">
-                {["Live Consumption Tracking", "Instant Low Balance Alerts", "Consumer Management"].map((t) => (
-                  <div key={t} className="flex items-center gap-2 text-[13px] text-slate-600">
+                {[
+                  "Live Consumption Tracking",
+                  "Instant Low Balance Alerts",
+                  "Consumer Management",
+                ].map((t) => (
+                  <div
+                    key={t}
+                    className="flex items-center gap-2 text-[13px] text-slate-600"
+                  >
                     <CheckCircle className="size-3.5 text-amber-500 flex-shrink-0" />
                     {t}
                   </div>
@@ -712,13 +887,23 @@ function Features() {
               <div className="size-10 rounded-xl bg-amber-50 flex items-center justify-center mb-5">
                 <BarChart3 className="size-5 text-amber-600" />
               </div>
-              <h3 className="text-lg font-semibold text-slate-900 mb-2">Advanced Reports & Analytics</h3>
+              <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                Advanced Reports & Analytics
+              </h3>
               <p className="text-[13px] text-slate-500 leading-relaxed mb-6">
-                Daily, weekly, monthly, and yearly reports with comprehensive analytics. Export in Excel and PDF.
+                Daily, weekly, monthly, and yearly reports with comprehensive
+                analytics. Export in Excel and PDF.
               </p>
               <div className="space-y-2 mb-6">
-                {["Energy Reports", "Recharge Reports", "Excel & PDF Export"].map((t) => (
-                  <div key={t} className="flex items-center gap-2 text-[13px] text-slate-600">
+                {[
+                  "Energy Reports",
+                  "Recharge Reports",
+                  "Excel & PDF Export",
+                ].map((t) => (
+                  <div
+                    key={t}
+                    className="flex items-center gap-2 text-[13px] text-slate-600"
+                  >
                     <CheckCircle className="size-3.5 text-amber-500 flex-shrink-0" />
                     {t}
                   </div>
@@ -735,12 +920,42 @@ function Features() {
 
 // ─── Process ─────────────────────────────────────────────────────
 const steps = [
-  { num: "01", title: "Meter Installation", desc: "Our experienced team installs smart meter on site with proper tools.", icon: Wrench },
-  { num: "02", title: "Electricity Consumption", desc: "Meter measures power consumed in homes, offices or industries.", icon: Zap },
-  { num: "03", title: "Data Transmission", desc: "Meter sends real time data to our modem through Internet.", icon: Wifi },
-  { num: "04", title: "Server Dashboard", desc: "Data reaches the server for monitoring, billing, and analytics.", icon: BarChart3 },
-  { num: "05", title: "Smart Mobile App", desc: "Residents access bills anytime on iOS and Android.", icon: Smartphone },
-  { num: "06", title: "AMC & Support", desc: "Round-the-clock maintenance to keep meters running smoothly.", icon: Shield },
+  {
+    num: "01",
+    title: "Meter Installation",
+    desc: "Our experienced team installs smart meter on site with proper tools.",
+    icon: Wrench,
+  },
+  {
+    num: "02",
+    title: "Electricity Consumption",
+    desc: "Meter measures power consumed in homes, offices or industries.",
+    icon: Zap,
+  },
+  {
+    num: "03",
+    title: "Data Transmission",
+    desc: "Meter sends real time data to our modem through Internet.",
+    icon: Wifi,
+  },
+  {
+    num: "04",
+    title: "Server Dashboard",
+    desc: "Data reaches the server for monitoring, billing, and analytics.",
+    icon: BarChart3,
+  },
+  {
+    num: "05",
+    title: "Smart Mobile App",
+    desc: "Residents access bills anytime on iOS and Android.",
+    icon: Smartphone,
+  },
+  {
+    num: "06",
+    title: "AMC & Support",
+    desc: "Round-the-clock maintenance to keep meters running smoothly.",
+    icon: Shield,
+  },
 ];
 
 function Process() {
@@ -758,14 +973,18 @@ function Process() {
           {steps.map((step, i) => (
             <FadeIn key={step.num} delay={i * 0.06}>
               <div className="relative p-6 rounded-2xl border border-slate-200 bg-white hover:border-amber-200 hover:shadow-md hover:shadow-amber-600/5 transition-all duration-300 group">
-                <span className="absolute top-5 right-6 text-[40px] font-bold text-amber-50 leading-none select-none group-hover:text-amber-100 transition-colors">
+                <span className="absolute top-5 right-6 text-[40px] font-bold text-amber-100 leading-none select-none group-hover:text-amber-200 transition-colors">
                   {step.num}
                 </span>
                 <div className="size-9 rounded-lg bg-amber-50 flex items-center justify-center mb-4 relative group-hover:bg-amber-100 transition-colors">
                   <step.icon className="size-4 text-amber-600" />
                 </div>
-                <h3 className="text-[15px] font-semibold text-slate-900 mb-1.5 relative">{step.title}</h3>
-                <p className="text-[13px] text-slate-500 leading-relaxed relative">{step.desc}</p>
+                <h3 className="text-[15px] font-semibold text-slate-900 mb-1.5 relative">
+                  {step.title}
+                </h3>
+                <p className="text-[13px] text-slate-500 leading-relaxed relative">
+                  {step.desc}
+                </p>
               </div>
             </FadeIn>
           ))}
@@ -779,24 +998,43 @@ function Process() {
                 <span className="inline-block text-[11px] font-semibold tracking-[0.15em] uppercase text-amber-600 mb-3">
                   10+ Years of Trusted Service
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">How Smart Meter Works?</h3>
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+                  How Smart Meter Works?
+                </h3>
                 <p className="text-[14px] text-slate-500 leading-relaxed mb-8">
-                  Our smart meter captures real-time electricity usage, sends secure data to the cloud,
-                  and helps you monitor, manage, and control your consumption through a simple dashboard.
+                  Our smart meter captures real-time electricity usage, sends
+                  secure data to the cloud, and helps you monitor, manage, and
+                  control your consumption through a simple dashboard.
                 </p>
                 <div className="space-y-4">
                   {[
-                    { icon: Activity, title: "Measures Usage", desc: "Accurately reads your electricity consumption in real time." },
-                    { icon: Shield, title: "Sends Data Securely", desc: "Encrypted data transmission to cloud servers." },
-                    { icon: Eye, title: "View & Manage", desc: "Dashboard and app access for full control." },
+                    {
+                      icon: Activity,
+                      title: "Measures Usage",
+                      desc: "Accurately reads your electricity consumption in real time.",
+                    },
+                    {
+                      icon: Shield,
+                      title: "Sends Data Securely",
+                      desc: "Encrypted data transmission to cloud servers.",
+                    },
+                    {
+                      icon: Eye,
+                      title: "View & Manage",
+                      desc: "Dashboard and app access for full control.",
+                    },
                   ].map((item) => (
                     <div key={item.title} className="flex items-start gap-3">
                       <div className="size-9 rounded-lg bg-amber-50 border border-amber-100 flex items-center justify-center flex-shrink-0 mt-0.5">
                         <item.icon className="size-4 text-amber-600" />
                       </div>
                       <div>
-                        <div className="text-[14px] font-semibold text-slate-900">{item.title}</div>
-                        <div className="text-[12px] text-slate-400 mt-0.5">{item.desc}</div>
+                        <div className="text-[14px] font-semibold text-slate-900">
+                          {item.title}
+                        </div>
+                        <div className="text-[12px] text-slate-400 mt-0.5">
+                          {item.desc}
+                        </div>
                       </div>
                     </div>
                   ))}
@@ -804,7 +1042,13 @@ function Process() {
               </div>
               <div className="relative bg-slate-900 flex items-center justify-center min-h-[300px]">
                 {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-                <video autoPlay loop muted playsInline className="w-full h-full object-cover">
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="w-full h-full object-cover"
+                >
                   <source src={`${SITE}/videos/how.mp4`} type="video/mp4" />
                 </video>
               </div>
@@ -818,12 +1062,48 @@ function Process() {
 
 // ─── Showcase — Vertical Scroll with Image Change ────────────────
 const slides = [
-  { num: "01", tag: "SMART METERING", title: "Power Smarter. Live Better.", desc: "Intelligent energy meters designed for accurate, reliable electricity monitoring.", img: `${SITE}/images/slide-1.png` },
-  { num: "02", tag: "REAL-TIME INSIGHTS", title: "Your Energy. Under Control.", desc: "Monitor electricity consumption through a seamless digital dashboard.", img: `${SITE}/images/slide-2.png` },
-  { num: "03", tag: "ENGINEERED TO PERFORM", title: "Precision in Every Connection.", desc: "Dependable metering technology made for modern energy infrastructure.", img: `${SITE}/images/slide-3.png` },
-  { num: "04", tag: "CONNECTED ENERGY", title: "Every Reading. Every Second.", desc: "Bring connected devices and energy data together in one intelligent ecosystem.", img: `${SITE}/images/slide-4.png` },
-  { num: "05", tag: "BUILT FOR THE FUTURE", title: "Technology That Moves Us Forward.", desc: "Thoughtful engineering for smarter energy distribution and management.", img: `${SITE}/images/slide-5.png` },
-  { num: "06", tag: "D-TECH SOLUTIONS", title: "A Smarter Way to Power Tomorrow.", desc: "Explore innovative solutions for a more connected and efficient energy future.", img: `${SITE}/images/slide-6.png` },
+  {
+    num: "01",
+    tag: "SMART METERING",
+    title: "Power Smarter. Live Better.",
+    desc: "Intelligent energy meters designed for accurate, reliable electricity monitoring.",
+    img: `${SITE}/images/slide-1.png`,
+  },
+  {
+    num: "02",
+    tag: "REAL-TIME INSIGHTS",
+    title: "Your Energy. Under Control.",
+    desc: "Monitor electricity consumption through a seamless digital dashboard.",
+    img: `${SITE}/images/slide-2.png`,
+  },
+  {
+    num: "03",
+    tag: "ENGINEERED TO PERFORM",
+    title: "Precision in Every Connection.",
+    desc: "Dependable metering technology made for modern energy infrastructure.",
+    img: `${SITE}/images/slide-3.png`,
+  },
+  {
+    num: "04",
+    tag: "CONNECTED ENERGY",
+    title: "Every Reading. Every Second.",
+    desc: "Bring connected devices and energy data together in one intelligent ecosystem.",
+    img: `${SITE}/images/slide-4.png`,
+  },
+  {
+    num: "05",
+    tag: "BUILT FOR THE FUTURE",
+    title: "Technology That Moves Us Forward.",
+    desc: "Thoughtful engineering for smarter energy distribution and management.",
+    img: `${SITE}/images/slide-5.png`,
+  },
+  {
+    num: "06",
+    tag: "D-TECH SOLUTIONS",
+    title: "A Smarter Way to Power Tomorrow.",
+    desc: "Explore innovative solutions for a more connected and efficient energy future.",
+    img: `${SITE}/images/slide-6.png`,
+  },
 ];
 
 function Showcase() {
@@ -842,9 +1122,11 @@ function Showcase() {
           }
         });
       },
-      { root: null, rootMargin: "-35% 0px -35% 0px", threshold: 0 }
+      { root: null, rootMargin: "-35% 0px -35% 0px", threshold: 0 },
     );
-    container.querySelectorAll("[data-slide]").forEach((el) => observer.observe(el));
+    container
+      .querySelectorAll("[data-slide]")
+      .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
@@ -855,11 +1137,14 @@ function Showcase() {
           <SectionLabel light>Our Solutions</SectionLabel>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
             Designed to Belong.{" "}
-            <span className="text-amber-400">A Seamless Fit for Your Setup.</span>
+            <span className="text-amber-400">
+              A Seamless Fit for Your Setup.
+            </span>
           </h2>
           <p className="mt-3 text-base text-slate-400 max-w-xl">
-            Discover intelligent energy solutions engineered for modern spaces. Minimal in form,
-            seamless in operation, and designed for the way we power our world.
+            Discover intelligent energy solutions engineered for modern spaces.
+            Minimal in form, seamless in operation, and designed for the way we
+            power our world.
           </p>
         </FadeIn>
 
@@ -887,13 +1172,16 @@ function Showcase() {
                     <div
                       key={i}
                       className={`h-1 rounded-full transition-all duration-300 ${
-                        i === activeSlide ? "w-8 bg-amber-400" : "w-3 bg-slate-700"
+                        i === activeSlide
+                          ? "w-8 bg-amber-400"
+                          : "w-3 bg-slate-700"
                       }`}
                     />
                   ))}
                 </div>
                 <span className="text-[13px] text-slate-500 font-mono">
-                  {String(activeSlide + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
+                  {String(activeSlide + 1).padStart(2, "0")} /{" "}
+                  {String(slides.length).padStart(2, "0")}
                 </span>
               </div>
             </div>
@@ -912,12 +1200,22 @@ function Showcase() {
                 }`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={slide.img} alt={slide.title} className="lg:hidden w-full aspect-[16/9] object-cover rounded-xl mb-4" />
-                <div className={`text-[11px] font-medium tracking-widest mb-2 transition-colors ${i === activeSlide ? "text-amber-400" : "text-slate-500"}`}>
+                <img
+                  src={slide.img}
+                  alt={slide.title}
+                  className="lg:hidden w-full aspect-[16/9] object-cover rounded-xl mb-4"
+                />
+                <div
+                  className={`text-[11px] font-medium tracking-widest mb-2 transition-colors ${i === activeSlide ? "text-amber-400" : "text-slate-500"}`}
+                >
                   {slide.num} / {slide.tag}
                 </div>
-                <h3 className="text-lg font-bold text-white mb-1.5">{slide.title}</h3>
-                <p className="text-[13px] text-slate-400 leading-relaxed">{slide.desc}</p>
+                <h3 className="text-lg font-bold text-white mb-1.5">
+                  {slide.title}
+                </h3>
+                <p className="text-[13px] text-slate-400 leading-relaxed">
+                  {slide.desc}
+                </p>
               </div>
             ))}
           </div>
@@ -998,7 +1296,8 @@ function CTA() {
               <div
                 className="w-full h-full"
                 style={{
-                  backgroundImage: "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)",
+                  backgroundImage:
+                    "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)",
                   backgroundSize: "32px 32px",
                 }}
               />
@@ -1015,13 +1314,21 @@ function CTA() {
                 We Will Maintain Them.
               </p>
               <p className="mt-5 text-[14px] text-amber-100/70 max-w-xl mx-auto leading-relaxed">
-                AMC & calibration services available for third-party installed smart energy meters.
+                AMC & calibration services available for third-party installed
+                smart energy meters.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <Button size="lg" className="gap-2 px-7 h-12 text-sm bg-white text-amber-700 hover:bg-amber-50 shadow-lg shadow-amber-900/30">
+                <Button
+                  size="lg"
+                  className="gap-2 px-7 h-12 text-sm bg-white text-amber-700 hover:bg-amber-50 shadow-lg shadow-amber-900/30"
+                >
                   Explore AMC Services <ArrowRight className="size-3.5" />
                 </Button>
-                <Button variant="outline" size="lg" className="px-7 h-12 text-sm border-white/30 text-white hover:bg-white/10 bg-transparent">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="px-7 h-12 text-sm border-white/30 text-white hover:bg-white/10 bg-transparent"
+                >
                   Contact Us
                 </Button>
               </div>
@@ -1042,10 +1349,15 @@ function Footer() {
           <div className="col-span-2">
             <div className="flex items-center gap-2 mb-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${SITE}/images/namee.png`} alt="D-Tech Solutions" className="h-6 object-contain brightness-0 invert" />
+              <img
+                src={`${SITE}/images/namee.png`}
+                alt="D-Tech Solutions"
+                className="h-6 object-contain brightness-0 invert"
+              />
             </div>
             <p className="text-[13px] text-slate-400 leading-relaxed max-w-xs">
-              Smart Metering Solutions for India.<br />
+              Smart Metering Solutions for India.
+              <br />
               Supply &bull; Install &bull; Software &bull; AMC
             </p>
             <div className="mt-4 flex gap-2">
@@ -1071,16 +1383,47 @@ function Footer() {
           </div>
 
           {[
-            { title: "Products", links: [{ label: "Smart Meters", href: "#" }, { label: "Energy Dashboard", href: "#" }, { label: "IoT Monitoring", href: "#" }, { label: "Mobile App", href: "#" }] },
-            { title: "Company", links: [{ label: "About Us", href: "#about" }, { label: "Our Team", href: "#" }, { label: "Our Clients", href: "#" }, { label: "Contact", href: "#contact" }] },
-            { title: "Resources", links: [{ label: "Documentation", href: "#" }, { label: "Learn More", href: "#" }, { label: "Support", href: "#contact" }, { label: "FAQ", href: "#" }] },
+            {
+              title: "Products",
+              links: [
+                { label: "Smart Meters", href: "#" },
+                { label: "Energy Dashboard", href: "#" },
+                { label: "IoT Monitoring", href: "#" },
+                { label: "Mobile App", href: "#" },
+              ],
+            },
+            {
+              title: "Company",
+              links: [
+                { label: "About Us", href: "#about" },
+                { label: "Our Team", href: "#" },
+                { label: "Our Clients", href: "#" },
+                { label: "Contact", href: "#contact" },
+              ],
+            },
+            {
+              title: "Resources",
+              links: [
+                { label: "Documentation", href: "#" },
+                { label: "Learn More", href: "#" },
+                { label: "Support", href: "#contact" },
+                { label: "FAQ", href: "#" },
+              ],
+            },
           ].map((col) => (
             <div key={col.title}>
-              <h4 className="text-[13px] font-semibold mb-3 text-amber-300/80">{col.title}</h4>
+              <h4 className="text-[13px] font-semibold mb-3 text-amber-300/80">
+                {col.title}
+              </h4>
               <ul className="space-y-2">
                 {col.links.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href} className="text-[13px] text-slate-400 hover:text-amber-300 transition-colors">{link.label}</a>
+                    <a
+                      href={link.href}
+                      className="text-[13px] text-slate-400 hover:text-amber-300 transition-colors"
+                    >
+                      {link.label}
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -1091,10 +1434,22 @@ function Footer() {
         <Separator className="bg-slate-800" />
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-[11px] text-slate-600">&copy; 2026 D-Tech Solutions. All Rights Reserved.</p>
+          <p className="text-[11px] text-slate-600">
+            &copy; 2026 D-Tech Solutions. All Rights Reserved.
+          </p>
           <div className="flex gap-5">
-            {[{ label: "About", href: "#about" }, { label: "Privacy", href: "#" }, { label: "Support", href: "#contact" }].map((link) => (
-              <a key={link.label} href={link.href} className="text-[11px] text-slate-600 hover:text-amber-300 transition-colors">{link.label}</a>
+            {[
+              { label: "About", href: "#about" },
+              { label: "Privacy", href: "#" },
+              { label: "Support", href: "#contact" },
+            ].map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="text-[11px] text-slate-600 hover:text-amber-300 transition-colors"
+              >
+                {link.label}
+              </a>
             ))}
           </div>
         </div>
