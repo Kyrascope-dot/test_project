@@ -564,7 +564,7 @@ const chartData = [
 
 function AnimatedChart() {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { margin: "-80px" });
   const [currentValue, setCurrentValue] = useState(204.6);
 
   useEffect(() => {
@@ -724,11 +724,10 @@ function AnimatedDiagram() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   const items = [
-    { label: "GPRS Modem", icon: Radio, delay: 0 },
-    { label: "D-TECH Cloud Server", icon: Cloud, delay: 0.3 },
-    { label: "Smart Meters", icon: Zap, delay: 0.15 },
-    { label: "Consumer Mobile", icon: Smartphone, delay: 0.6 },
-    { label: "Web Access", icon: Monitor, delay: 0.45 },
+    { label: "Smart Meters", icon: Zap },
+    { label: "GPRS Modem", icon: Radio },
+    { label: "Consumer Mobile", icon: Smartphone },
+    { label: "Web Access", icon: Monitor },
   ];
 
   return (
@@ -736,81 +735,107 @@ function AnimatedDiagram() {
       ref={ref}
       className="rounded-xl border border-amber-100 bg-gradient-to-br from-slate-50 to-amber-50/30 p-5"
     >
-      <div className="grid grid-cols-3 gap-3 items-center min-h-[220px]">
-        {/* Left column - Meters + Modem */}
-        <div className="flex flex-col items-center gap-3">
-          {[items[2], items[0]].map((item) => (
-            <motion.div
-              key={item.label}
-              initial={{ opacity: 0, x: -30 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.5, delay: item.delay }}
-              className="flex flex-col items-center gap-1"
-            >
-              <div className="size-14 rounded-xl bg-white border border-amber-100 shadow-sm flex items-center justify-center">
-                <item.icon className="size-6 text-slate-700" />
-              </div>
-              <span className="text-[10px] font-medium text-slate-600 text-center leading-tight">
-                {item.label}
-              </span>
-            </motion.div>
-          ))}
-        </div>
-        {/* Center - arrows + cloud */}
-        <div className="flex flex-col items-center gap-2">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={inView ? { opacity: 1, scale: 1 } : {}}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-col items-center gap-1"
-          >
-            <div className="size-16 rounded-2xl bg-amber-600 shadow-lg shadow-amber-600/20 flex items-center justify-center">
-              <Cloud className="size-8 text-white" />
-            </div>
-            <span className="text-[10px] font-semibold text-amber-700 text-center leading-tight">
-              D-TECH Cloud
-            </span>
-          </motion.div>
-          {/* Animated data flow lines */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={inView ? { opacity: 1 } : {}}
-            transition={{ delay: 0.8 }}
-            className="flex gap-5 mt-2"
-          >
-            {[0, 1, 2].map((i) => (
-              <motion.div
-                key={i}
-                className="size-1.5 rounded-full bg-amber-400"
-                animate={
-                  inView ? { y: [0, -8, 0], opacity: [0.3, 1, 0.3] } : {}
-                }
-                transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.3 }}
+      <div className="relative min-h-[280px]">
+        {/* SVG wires with animated dots */}
+        <svg
+          className="absolute inset-0 w-full h-full pointer-events-none"
+          viewBox="0 0 400 280"
+          preserveAspectRatio="xMidYMid meet"
+          fill="none"
+        >
+          <defs>
+            {/* Smart Meters → Cloud */}
+            <path id="wire-tl" d="M95,75 L175,130" />
+            {/* GPRS Modem → Cloud (data transmission) */}
+            <path id="wire-bl" d="M95,200 L175,150" />
+            {/* Cloud → Consumer Mobile */}
+            <path id="wire-tr" d="M225,130 L305,75" />
+            {/* Cloud → Web Access */}
+            <path id="wire-br" d="M225,150 L305,200" />
+          </defs>
+          {["tl", "bl", "tr", "br"].map((id, i) => (
+            <g key={id}>
+              <motion.use
+                href={`#wire-${id}`}
+                stroke="#d97706"
+                strokeWidth="2"
+                initial={{ opacity: 0 }}
+                animate={inView ? { opacity: 0.5 } : { opacity: 0 }}
+                transition={{ duration: 0.5, delay: 0.4 + i * 0.1 }}
               />
+              {[0, 1].map((d) => (
+                <motion.circle
+                  key={d}
+                  r="4"
+                  fill="#b45309"
+                  initial={{ opacity: 0 }}
+                  animate={inView ? { opacity: [0, 0.9, 0.9, 0] } : { opacity: 0 }}
+                  transition={{ duration: 2.2, repeat: Infinity, delay: 0.8 + i * 0.2 + d * 1.1, ease: "linear" }}
+                >
+                  <animateMotion dur="2.2s" repeatCount="indefinite" begin={`${0.8 + i * 0.2 + d * 1.1}s`}>
+                    <mpath href={`#wire-${id}`} />
+                  </animateMotion>
+                </motion.circle>
+              ))}
+            </g>
+          ))}
+        </svg>
+
+        {/* Grid layout for icons */}
+        <div className="relative z-10 grid grid-cols-3 gap-3 items-center min-h-[280px]">
+          <div className="flex flex-col items-center gap-10">
+            {items.slice(0, 2).map((item, i) => (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, x: -30 }}
+                animate={inView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.5, delay: i * 0.15 }}
+                className="flex flex-col items-center gap-1"
+              >
+                <div className="size-14 rounded-xl bg-white border border-amber-100 shadow-sm flex items-center justify-center">
+                  <item.icon className="size-6 text-slate-700" />
+                </div>
+                <span className="text-[10px] font-medium text-slate-600 text-center leading-tight">
+                  {item.label}
+                </span>
+              </motion.div>
             ))}
-          </motion.div>
-        </div>
-        {/* Right column - Mobile + Web */}
-        <div className="flex flex-col items-center gap-3">
-          {[items[3], items[4]].map((item) => (
+          </div>
+          <div className="flex flex-col items-center">
             <motion.div
-              key={item.label}
-              initial={{ opacity: 0, x: 30 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.5, delay: item.delay }}
-              className="flex flex-col items-center gap-1"
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={inView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="flex flex-col items-center gap-3"
             >
-              <div className="size-14 rounded-xl bg-white border border-amber-100 shadow-sm flex items-center justify-center">
-                <item.icon className="size-6 text-slate-700" />
+              <div className="size-16 rounded-2xl bg-amber-600 shadow-lg shadow-amber-600/20 flex items-center justify-center">
+                <Cloud className="size-8 text-white" />
               </div>
-              <span className="text-[10px] font-medium text-slate-600 text-center leading-tight">
-                {item.label}
+              <span className="text-xs font-semibold text-amber-700 text-center leading-tight">
+                D-TECH Cloud
               </span>
             </motion.div>
-          ))}
+          </div>
+          <div className="flex flex-col items-center gap-10">
+            {items.slice(2, 4).map((item, i) => (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, x: 30 }}
+                animate={inView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.5, delay: 0.45 + i * 0.15 }}
+                className="flex flex-col items-center gap-1"
+              >
+                <div className="size-14 rounded-xl bg-white border border-amber-100 shadow-sm flex items-center justify-center">
+                  <item.icon className="size-6 text-slate-700" />
+                </div>
+                <span className="text-[10px] font-medium text-slate-600 text-center leading-tight">
+                  {item.label}
+                </span>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
-      {/* Animated connection lines */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={inView ? { opacity: 1 } : {}}
