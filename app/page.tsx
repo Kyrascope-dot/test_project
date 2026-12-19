@@ -32,6 +32,9 @@ import {
   Phone,
   MapPin,
   CheckCircle,
+  Cloud,
+  Monitor,
+  Radio,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -71,7 +74,7 @@ function SectionLabel({ children, light }: { children: React.ReactNode; light?: 
   return (
     <span
       className={`inline-block text-[11px] font-semibold tracking-[0.15em] uppercase mb-4 ${
-        light ? "text-blue-300" : "text-blue-600"
+        light ? "text-amber-300" : "text-amber-600"
       }`}
     >
       {children}
@@ -112,7 +115,7 @@ function Navbar() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <a href="#" className="flex items-center gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${SITE}/images/namee.png`} alt="D-Tech Solutions" className={`h-7 object-contain ${scrolled ? "" : "brightness-0 invert"}`} />
+          <img src={`${SITE}/images/namee.png`} alt="D-Tech Solutions" className={`h-7 object-contain ${scrolled ? "brightness-0" : ""}`} />
         </a>
 
         <nav className="hidden md:flex items-center gap-1">
@@ -122,14 +125,14 @@ function Navbar() {
               href={link.href}
               className={`px-3.5 py-2 text-[13px] font-medium transition-colors ${
                 scrolled
-                  ? "text-slate-600 hover:text-blue-700"
+                  ? "text-slate-600 hover:text-amber-700"
                   : "text-white/80 hover:text-white"
               }`}
             >
               {link.label}
             </a>
           ))}
-          <Button size="sm" className="ml-4 bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-600/20">
+          <Button size="sm" className="ml-4 bg-amber-600 hover:bg-amber-700 text-white shadow-sm shadow-amber-600/20">
             Get App
           </Button>
         </nav>
@@ -145,7 +148,7 @@ function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="md:hidden bg-white border-b border-blue-100 overflow-hidden"
+            className="md:hidden bg-white border-b border-amber-100 overflow-hidden"
           >
             <div className="px-4 sm:px-6 py-3 flex flex-col gap-0.5">
               {links.map((link) => (
@@ -153,12 +156,12 @@ function Navbar() {
                   key={link.label}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="px-3 py-2.5 text-sm text-slate-600 hover:text-blue-700 rounded-md hover:bg-blue-50"
+                  className="px-3 py-2.5 text-sm text-slate-600 hover:text-amber-700 rounded-md hover:bg-amber-50"
                 >
                   {link.label}
                 </a>
               ))}
-              <Button size="sm" className="mt-2 bg-blue-600 text-white w-full">Get App</Button>
+              <Button size="sm" className="mt-2 bg-amber-600 text-white w-full">Get App</Button>
             </div>
           </motion.div>
         )}
@@ -187,12 +190,12 @@ function Hero() {
       <motion.div style={{ y, opacity }} className="relative max-w-6xl mx-auto px-4 sm:px-6 w-full">
         <div className="max-w-xl">
           <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-            <span className="inline-flex items-center gap-2 text-[12px] font-medium tracking-wide text-blue-300 uppercase">
-              <span className="size-1.5 rounded-full bg-blue-400" />
+            <span className="inline-flex items-center gap-2 text-[12px] font-medium tracking-wide text-amber-300 uppercase">
+              <span className="size-1.5 rounded-full bg-amber-400" />
               Smart Metering
-              <span className="size-1.5 rounded-full bg-blue-400" />
+              <span className="size-1.5 rounded-full bg-amber-400" />
               Management
-              <span className="size-1.5 rounded-full bg-blue-400" />
+              <span className="size-1.5 rounded-full bg-amber-400" />
               AMC Services
             </span>
           </motion.div>
@@ -204,7 +207,7 @@ function Hero() {
             className="mt-6 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-white"
           >
             Smart Metering &<br />
-            <span className="text-blue-400">Energy Management</span> Solutions
+            <span className="text-amber-400">Energy Management</span> Solutions
           </motion.h1>
 
           <motion.p
@@ -224,7 +227,7 @@ function Hero() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="mt-10 flex flex-wrap gap-3"
           >
-            <Button size="lg" className="gap-2 px-7 h-12 text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/30">
+            <Button size="lg" className="gap-2 px-7 h-12 text-sm bg-amber-600 hover:bg-amber-700 text-white shadow-lg shadow-amber-600/30">
               Explore Our Services <ArrowRight className="size-3.5" />
             </Button>
             <Button variant="outline" size="lg" className="px-7 h-12 text-sm border-white/25 text-white hover:bg-white/10 bg-transparent">
@@ -239,7 +242,7 @@ function Hero() {
             className="mt-10 flex flex-wrap gap-2"
           >
             {["IS:13779", "Since 2017", "Prepaid", "Postpaid"].map((tag) => (
-              <span key={tag} className="text-[11px] font-medium text-blue-200/80 bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full border border-white/15">
+              <span key={tag} className="text-[11px] font-medium text-amber-200/80 bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full border border-white/15">
                 {tag}
               </span>
             ))}
@@ -291,7 +294,7 @@ function Stats() {
             <FadeIn key={s.sub} delay={i * 0.06} className="text-center">
               <div className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
                 <CountUp end={s.end} prefix={s.prefix} suffix={s.suffix} />
-                {s.unit && <span className="text-sm font-normal text-blue-600 ml-1">{s.unit}</span>}
+                {s.unit && <span className="text-sm font-normal text-amber-600 ml-1">{s.unit}</span>}
               </div>
               <div className="mt-1 text-[13px] text-slate-500">{s.sub}</div>
             </FadeIn>
@@ -358,10 +361,10 @@ function Services() {
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
                 >
-                  <div className="size-14 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center mb-6">
+                  <div className="size-14 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center mb-6">
                     {(() => {
                       const Icon = services[activeIndex].icon;
-                      return <Icon className="size-6 text-blue-600" />;
+                      return <Icon className="size-6 text-amber-600" />;
                     })()}
                   </div>
                   <h3 className="text-2xl font-bold text-slate-900 mb-3">
@@ -370,7 +373,7 @@ function Services() {
                   <p className="text-base text-slate-500 leading-relaxed max-w-sm">
                     {services[activeIndex].description}
                   </p>
-                  <Button className="mt-6 gap-2 bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-600/20">
+                  <Button className="mt-6 gap-2 bg-amber-600 hover:bg-amber-700 text-white shadow-sm shadow-amber-600/20">
                     Learn More <ArrowRight className="size-3.5" />
                   </Button>
                 </motion.div>
@@ -381,7 +384,7 @@ function Services() {
                   <div
                     key={i}
                     className={`h-1 rounded-full transition-all duration-300 ${
-                      i === activeIndex ? "w-8 bg-blue-600" : "w-3 bg-blue-200"
+                      i === activeIndex ? "w-8 bg-amber-600" : "w-3 bg-amber-200"
                     }`}
                   />
                 ))}
@@ -397,24 +400,24 @@ function Services() {
                 data-index={i}
                 className={`p-5 rounded-2xl border transition-all duration-300 cursor-default ${
                   i === activeIndex
-                    ? "border-blue-200 bg-blue-50/60 shadow-sm shadow-blue-600/5"
+                    ? "border-amber-200 bg-amber-50/60 shadow-sm shadow-amber-600/5"
                     : "border-slate-200 bg-white hover:border-slate-300"
                 }`}
               >
                 <div className="flex items-start gap-4">
                   <div
                     className={`size-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
-                      i === activeIndex ? "bg-blue-600 text-white shadow-sm shadow-blue-600/30" : "bg-slate-100 text-slate-400"
+                      i === activeIndex ? "bg-amber-600 text-white shadow-sm shadow-amber-600/30" : "bg-slate-100 text-slate-400"
                     }`}
                   >
                     <s.icon className="size-4" />
                   </div>
                   <div>
-                    <h3 className={`text-[15px] font-semibold transition-colors ${i === activeIndex ? "text-blue-900" : "text-slate-900"}`}>
+                    <h3 className={`text-[15px] font-semibold transition-colors ${i === activeIndex ? "text-amber-900" : "text-slate-900"}`}>
                       {s.title}
                     </h3>
                     <p className="text-[13px] text-slate-500 leading-relaxed mt-1">{s.description}</p>
-                    <span className="lg:hidden inline-flex items-center gap-1 mt-3 text-[13px] font-medium text-blue-600">
+                    <span className="lg:hidden inline-flex items-center gap-1 mt-3 text-[13px] font-medium text-amber-600">
                       Learn More <ChevronRight className="size-3.5" />
                     </span>
                   </div>
@@ -475,7 +478,7 @@ function AnimatedChart() {
   const yTicks = [0, 15, 30, 45, 60];
 
   return (
-    <div ref={ref} className="rounded-xl border border-blue-100 bg-white p-4">
+    <div ref={ref} className="rounded-xl border border-amber-100 bg-white p-4">
       <div className="flex items-center justify-between mb-3">
         <div>
           <div className="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Live Consumption · Meter DT-TP-05</div>
@@ -508,8 +511,8 @@ function AnimatedChart() {
         })}
         <defs>
           <linearGradient id="chart-gradient" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.15} />
-            <stop offset="100%" stopColor="#3b82f6" stopOpacity={0} />
+            <stop offset="0%" stopColor="#f59e0b" stopOpacity={0.15} />
+            <stop offset="100%" stopColor="#f59e0b" stopOpacity={0} />
           </linearGradient>
         </defs>
         {inView && (
@@ -524,7 +527,7 @@ function AnimatedChart() {
             <motion.path
               d={linePath}
               fill="none"
-              stroke="#3b82f6"
+              stroke="#f59e0b"
               strokeWidth={2.5}
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -539,7 +542,7 @@ function AnimatedChart() {
                 cy={p.y}
                 r={3.5}
                 fill="white"
-                stroke="#3b82f6"
+                stroke="#f59e0b"
                 strokeWidth={2}
                 initial={{ scale: 0, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
@@ -571,15 +574,15 @@ function AnimatedDiagram() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   const items = [
-    { label: "GPRS Modem", icon: "📡", delay: 0 },
-    { label: "D-TECH Cloud Server", icon: "☁️", delay: 0.3 },
-    { label: "Smart Meters", icon: "⚡", delay: 0.15 },
-    { label: "Consumer Mobile", icon: "📱", delay: 0.6 },
-    { label: "Web Access", icon: "🖥️", delay: 0.45 },
+    { label: "GPRS Modem", icon: Radio, delay: 0 },
+    { label: "D-TECH Cloud Server", icon: Cloud, delay: 0.3 },
+    { label: "Smart Meters", icon: Zap, delay: 0.15 },
+    { label: "Consumer Mobile", icon: Smartphone, delay: 0.6 },
+    { label: "Web Access", icon: Monitor, delay: 0.45 },
   ];
 
   return (
-    <div ref={ref} className="rounded-xl border border-blue-100 bg-gradient-to-br from-slate-50 to-blue-50/30 p-5">
+    <div ref={ref} className="rounded-xl border border-amber-100 bg-gradient-to-br from-slate-50 to-amber-50/30 p-5">
       <div className="grid grid-cols-3 gap-3 items-center min-h-[220px]">
         {/* Left column - Meters + Modem */}
         <div className="flex flex-col items-center gap-3">
@@ -591,8 +594,8 @@ function AnimatedDiagram() {
               transition={{ duration: 0.5, delay: item.delay }}
               className="flex flex-col items-center gap-1"
             >
-              <div className="size-14 rounded-xl bg-white border border-blue-100 shadow-sm flex items-center justify-center text-2xl">
-                {item.icon}
+              <div className="size-14 rounded-xl bg-white border border-amber-100 shadow-sm flex items-center justify-center">
+                <item.icon className="size-6 text-slate-700" />
               </div>
               <span className="text-[10px] font-medium text-slate-600 text-center leading-tight">{item.label}</span>
             </motion.div>
@@ -606,10 +609,10 @@ function AnimatedDiagram() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="flex flex-col items-center gap-1"
           >
-            <div className="size-16 rounded-2xl bg-blue-600 shadow-lg shadow-blue-600/20 flex items-center justify-center text-3xl">
-              ☁️
+            <div className="size-16 rounded-2xl bg-amber-600 shadow-lg shadow-amber-600/20 flex items-center justify-center">
+              <Cloud className="size-8 text-white" />
             </div>
-            <span className="text-[10px] font-semibold text-blue-700 text-center leading-tight">D-TECH Cloud</span>
+            <span className="text-[10px] font-semibold text-amber-700 text-center leading-tight">D-TECH Cloud</span>
           </motion.div>
           {/* Animated data flow lines */}
           <motion.div
@@ -621,7 +624,7 @@ function AnimatedDiagram() {
             {[0, 1, 2].map((i) => (
               <motion.div
                 key={i}
-                className="size-1.5 rounded-full bg-blue-400"
+                className="size-1.5 rounded-full bg-amber-400"
                 animate={inView ? { y: [0, -8, 0], opacity: [0.3, 1, 0.3] } : {}}
                 transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.3 }}
               />
@@ -638,8 +641,8 @@ function AnimatedDiagram() {
               transition={{ duration: 0.5, delay: item.delay }}
               className="flex flex-col items-center gap-1"
             >
-              <div className="size-14 rounded-xl bg-white border border-blue-100 shadow-sm flex items-center justify-center text-2xl">
-                {item.icon}
+              <div className="size-14 rounded-xl bg-white border border-amber-100 shadow-sm flex items-center justify-center">
+                <item.icon className="size-6 text-slate-700" />
               </div>
               <span className="text-[10px] font-medium text-slate-600 text-center leading-tight">{item.label}</span>
             </motion.div>
@@ -653,7 +656,7 @@ function AnimatedDiagram() {
         transition={{ delay: 0.7 }}
         className="mt-3 flex justify-center"
       >
-        <div className="flex items-center gap-1 text-[10px] text-blue-500 bg-blue-50 px-3 py-1 rounded-full">
+        <div className="flex items-center gap-1 text-[10px] text-amber-500 bg-amber-50 px-3 py-1 rounded-full">
           <motion.span
             animate={inView ? { opacity: [0.4, 1, 0.4] } : {}}
             transition={{ duration: 2, repeat: Infinity }}
@@ -669,7 +672,7 @@ function AnimatedDiagram() {
 // ─── Features ────────────────────────────────────────────────────
 function Features() {
   return (
-    <section id="about" className="py-14 sm:py-24 bg-gradient-to-b from-blue-50/50 to-white">
+    <section id="about" className="py-14 sm:py-24 bg-gradient-to-b from-amber-50/50 to-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <FadeIn>
           <SectionLabel>Why D-Tech?</SectionLabel>
@@ -683,9 +686,9 @@ function Features() {
 
         <div className="mt-14 grid lg:grid-cols-2 gap-6">
           <FadeIn delay={0.1}>
-            <div className="h-full p-5 sm:p-8 rounded-2xl border border-blue-100 bg-white shadow-sm">
-              <div className="size-10 rounded-xl bg-blue-50 flex items-center justify-center mb-5">
-                <Activity className="size-5 text-blue-600" />
+            <div className="h-full p-5 sm:p-8 rounded-2xl border border-amber-100 bg-white shadow-sm">
+              <div className="size-10 rounded-xl bg-amber-50 flex items-center justify-center mb-5">
+                <Activity className="size-5 text-amber-600" />
               </div>
               <h3 className="text-lg font-semibold text-slate-900 mb-2">Real-Time Smart Dashboard</h3>
               <p className="text-[13px] text-slate-500 leading-relaxed mb-6">
@@ -695,7 +698,7 @@ function Features() {
               <div className="space-y-2 mb-6">
                 {["Live Consumption Tracking", "Instant Low Balance Alerts", "Consumer Management"].map((t) => (
                   <div key={t} className="flex items-center gap-2 text-[13px] text-slate-600">
-                    <CheckCircle className="size-3.5 text-blue-500 flex-shrink-0" />
+                    <CheckCircle className="size-3.5 text-amber-500 flex-shrink-0" />
                     {t}
                   </div>
                 ))}
@@ -705,9 +708,9 @@ function Features() {
           </FadeIn>
 
           <FadeIn delay={0.15}>
-            <div className="h-full p-5 sm:p-8 rounded-2xl border border-blue-100 bg-white shadow-sm">
-              <div className="size-10 rounded-xl bg-blue-50 flex items-center justify-center mb-5">
-                <BarChart3 className="size-5 text-blue-600" />
+            <div className="h-full p-5 sm:p-8 rounded-2xl border border-amber-100 bg-white shadow-sm">
+              <div className="size-10 rounded-xl bg-amber-50 flex items-center justify-center mb-5">
+                <BarChart3 className="size-5 text-amber-600" />
               </div>
               <h3 className="text-lg font-semibold text-slate-900 mb-2">Advanced Reports & Analytics</h3>
               <p className="text-[13px] text-slate-500 leading-relaxed mb-6">
@@ -716,7 +719,7 @@ function Features() {
               <div className="space-y-2 mb-6">
                 {["Energy Reports", "Recharge Reports", "Excel & PDF Export"].map((t) => (
                   <div key={t} className="flex items-center gap-2 text-[13px] text-slate-600">
-                    <CheckCircle className="size-3.5 text-blue-500 flex-shrink-0" />
+                    <CheckCircle className="size-3.5 text-amber-500 flex-shrink-0" />
                     {t}
                   </div>
                 ))}
@@ -754,12 +757,12 @@ function Process() {
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {steps.map((step, i) => (
             <FadeIn key={step.num} delay={i * 0.06}>
-              <div className="relative p-6 rounded-2xl border border-slate-200 bg-white hover:border-blue-200 hover:shadow-md hover:shadow-blue-600/5 transition-all duration-300 group">
-                <span className="absolute top-5 right-6 text-[40px] font-bold text-blue-50 leading-none select-none group-hover:text-blue-100 transition-colors">
+              <div className="relative p-6 rounded-2xl border border-slate-200 bg-white hover:border-amber-200 hover:shadow-md hover:shadow-amber-600/5 transition-all duration-300 group">
+                <span className="absolute top-5 right-6 text-[40px] font-bold text-amber-50 leading-none select-none group-hover:text-amber-100 transition-colors">
                   {step.num}
                 </span>
-                <div className="size-9 rounded-lg bg-blue-50 flex items-center justify-center mb-4 relative group-hover:bg-blue-100 transition-colors">
-                  <step.icon className="size-4 text-blue-600" />
+                <div className="size-9 rounded-lg bg-amber-50 flex items-center justify-center mb-4 relative group-hover:bg-amber-100 transition-colors">
+                  <step.icon className="size-4 text-amber-600" />
                 </div>
                 <h3 className="text-[15px] font-semibold text-slate-900 mb-1.5 relative">{step.title}</h3>
                 <p className="text-[13px] text-slate-500 leading-relaxed relative">{step.desc}</p>
@@ -770,10 +773,10 @@ function Process() {
 
         {/* How Smart Meter Works — with video */}
         <FadeIn className="mt-14">
-          <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/50 to-white overflow-hidden shadow-sm">
+          <div className="rounded-2xl border border-amber-100 bg-gradient-to-br from-amber-50/50 to-white overflow-hidden shadow-sm">
             <div className="grid lg:grid-cols-2">
               <div className="p-5 sm:p-10">
-                <span className="inline-block text-[11px] font-semibold tracking-[0.15em] uppercase text-blue-600 mb-3">
+                <span className="inline-block text-[11px] font-semibold tracking-[0.15em] uppercase text-amber-600 mb-3">
                   10+ Years of Trusted Service
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">How Smart Meter Works?</h3>
@@ -788,8 +791,8 @@ function Process() {
                     { icon: Eye, title: "View & Manage", desc: "Dashboard and app access for full control." },
                   ].map((item) => (
                     <div key={item.title} className="flex items-start gap-3">
-                      <div className="size-9 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <item.icon className="size-4 text-blue-600" />
+                      <div className="size-9 rounded-lg bg-amber-50 border border-amber-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <item.icon className="size-4 text-amber-600" />
                       </div>
                       <div>
                         <div className="text-[14px] font-semibold text-slate-900">{item.title}</div>
@@ -852,7 +855,7 @@ function Showcase() {
           <SectionLabel light>Our Solutions</SectionLabel>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
             Designed to Belong.{" "}
-            <span className="text-blue-400">A Seamless Fit for Your Setup.</span>
+            <span className="text-amber-400">A Seamless Fit for Your Setup.</span>
           </h2>
           <p className="mt-3 text-base text-slate-400 max-w-xl">
             Discover intelligent energy solutions engineered for modern spaces. Minimal in form,
@@ -884,7 +887,7 @@ function Showcase() {
                     <div
                       key={i}
                       className={`h-1 rounded-full transition-all duration-300 ${
-                        i === activeSlide ? "w-8 bg-blue-400" : "w-3 bg-slate-700"
+                        i === activeSlide ? "w-8 bg-amber-400" : "w-3 bg-slate-700"
                       }`}
                     />
                   ))}
@@ -904,13 +907,13 @@ function Showcase() {
                 data-slide={i}
                 className={`rounded-2xl border p-5 transition-all duration-300 ${
                   i === activeSlide
-                    ? "border-blue-500/30 bg-blue-500/10"
+                    ? "border-amber-500/30 bg-amber-500/10"
                     : "border-slate-700/50 bg-slate-800/30 hover:border-slate-600"
                 }`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={slide.img} alt={slide.title} className="lg:hidden w-full aspect-[16/9] object-cover rounded-xl mb-4" />
-                <div className={`text-[11px] font-medium tracking-widest mb-2 transition-colors ${i === activeSlide ? "text-blue-400" : "text-slate-500"}`}>
+                <div className={`text-[11px] font-medium tracking-widest mb-2 transition-colors ${i === activeSlide ? "text-amber-400" : "text-slate-500"}`}>
                   {slide.num} / {slide.tag}
                 </div>
                 <h3 className="text-lg font-bold text-white mb-1.5">{slide.title}</h3>
@@ -964,7 +967,7 @@ function TrustedBy() {
               whileHover={{ y: -6, transition: { duration: 0.2 } }}
               className="group flex flex-col items-center"
             >
-              <div className="w-full aspect-[3/2] rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center p-5 group-hover:border-blue-200 group-hover:shadow-md group-hover:shadow-blue-100/50 transition-all duration-300">
+              <div className="w-full aspect-[3/2] rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center p-5 group-hover:border-amber-200 group-hover:shadow-md group-hover:shadow-amber-100/50 transition-all duration-300">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={`${SITE}/images/${p.file}.png`}
@@ -973,7 +976,7 @@ function TrustedBy() {
                   loading="eager"
                 />
               </div>
-              <span className="mt-2 text-[11px] font-medium text-slate-400 group-hover:text-blue-600 transition-colors duration-300">
+              <span className="mt-2 text-[11px] font-medium text-slate-400 group-hover:text-amber-600 transition-colors duration-300">
                 {p.name}
               </span>
             </motion.div>
@@ -990,7 +993,7 @@ function CTA() {
     <section className="py-14 sm:py-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <FadeIn>
-          <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 p-6 sm:p-14 lg:p-16 text-center overflow-hidden">
+          <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-br from-amber-600 via-amber-700 to-amber-800 p-6 sm:p-14 lg:p-16 text-center overflow-hidden">
             <div className="absolute inset-0 opacity-10">
               <div
                 className="w-full h-full"
@@ -1002,20 +1005,20 @@ function CTA() {
             </div>
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-white/5 rounded-full blur-[80px]" />
             <div className="relative">
-              <span className="inline-block text-[11px] font-semibold tracking-[0.15em] uppercase text-blue-200 mb-4">
+              <span className="inline-block text-[11px] font-semibold tracking-[0.15em] uppercase text-amber-200 mb-4">
                 For Existing Installations
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
                 Already Purchased Meters?
               </h2>
-              <p className="mt-1 text-2xl sm:text-3xl lg:text-4xl font-bold text-blue-200/70 tracking-tight">
+              <p className="mt-1 text-2xl sm:text-3xl lg:text-4xl font-bold text-amber-200/70 tracking-tight">
                 We Will Maintain Them.
               </p>
-              <p className="mt-5 text-[14px] text-blue-100/70 max-w-xl mx-auto leading-relaxed">
+              <p className="mt-5 text-[14px] text-amber-100/70 max-w-xl mx-auto leading-relaxed">
                 AMC & calibration services available for third-party installed smart energy meters.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <Button size="lg" className="gap-2 px-7 h-12 text-sm bg-white text-blue-700 hover:bg-blue-50 shadow-lg shadow-blue-900/30">
+                <Button size="lg" className="gap-2 px-7 h-12 text-sm bg-white text-amber-700 hover:bg-amber-50 shadow-lg shadow-amber-900/30">
                   Explore AMC Services <ArrowRight className="size-3.5" />
                 </Button>
                 <Button variant="outline" size="lg" className="px-7 h-12 text-sm border-white/30 text-white hover:bg-white/10 bg-transparent">
@@ -1048,21 +1051,21 @@ function Footer() {
             <div className="mt-4 flex gap-2">
               <a
                 href="https://wa.me/918569967008?text=Hi%20I%20want%20a%20quotation"
-                className="size-9 rounded-lg bg-blue-600/10 border border-blue-500/20 flex items-center justify-center hover:bg-blue-600/20 transition-colors"
+                className="size-9 rounded-lg bg-amber-600/10 border border-amber-500/20 flex items-center justify-center hover:bg-amber-600/20 transition-colors"
               >
-                <Phone className="size-3.5 text-blue-400" />
+                <Phone className="size-3.5 text-amber-400" />
               </a>
               <a
                 href="mailto:support@dtechsolutions.in"
-                className="size-9 rounded-lg bg-blue-600/10 border border-blue-500/20 flex items-center justify-center hover:bg-blue-600/20 transition-colors"
+                className="size-9 rounded-lg bg-amber-600/10 border border-amber-500/20 flex items-center justify-center hover:bg-amber-600/20 transition-colors"
               >
-                <Mail className="size-3.5 text-blue-400" />
+                <Mail className="size-3.5 text-amber-400" />
               </a>
               <a
                 href="#contact"
-                className="size-9 rounded-lg bg-blue-600/10 border border-blue-500/20 flex items-center justify-center hover:bg-blue-600/20 transition-colors"
+                className="size-9 rounded-lg bg-amber-600/10 border border-amber-500/20 flex items-center justify-center hover:bg-amber-600/20 transition-colors"
               >
-                <MapPin className="size-3.5 text-blue-400" />
+                <MapPin className="size-3.5 text-amber-400" />
               </a>
             </div>
           </div>
@@ -1073,11 +1076,11 @@ function Footer() {
             { title: "Resources", links: [{ label: "Documentation", href: "#" }, { label: "Learn More", href: "#" }, { label: "Support", href: "#contact" }, { label: "FAQ", href: "#" }] },
           ].map((col) => (
             <div key={col.title}>
-              <h4 className="text-[13px] font-semibold mb-3 text-blue-300/80">{col.title}</h4>
+              <h4 className="text-[13px] font-semibold mb-3 text-amber-300/80">{col.title}</h4>
               <ul className="space-y-2">
                 {col.links.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href} className="text-[13px] text-slate-400 hover:text-blue-300 transition-colors">{link.label}</a>
+                    <a href={link.href} className="text-[13px] text-slate-400 hover:text-amber-300 transition-colors">{link.label}</a>
                   </li>
                 ))}
               </ul>
@@ -1091,7 +1094,7 @@ function Footer() {
           <p className="text-[11px] text-slate-600">&copy; 2026 D-Tech Solutions. All Rights Reserved.</p>
           <div className="flex gap-5">
             {[{ label: "About", href: "#about" }, { label: "Privacy", href: "#" }, { label: "Support", href: "#contact" }].map((link) => (
-              <a key={link.label} href={link.href} className="text-[11px] text-slate-600 hover:text-blue-300 transition-colors">{link.label}</a>
+              <a key={link.label} href={link.href} className="text-[11px] text-slate-600 hover:text-amber-300 transition-colors">{link.label}</a>
             ))}
           </div>
         </div>
