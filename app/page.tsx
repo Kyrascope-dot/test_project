@@ -109,7 +109,7 @@ function Navbar() {
           : "bg-slate-900/80 backdrop-blur-sm border-b border-white/10"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <a href="#" className="flex items-center gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`${SITE}/images/namee.png`} alt="D-Tech Solutions" className={`h-7 object-contain ${scrolled ? "" : "brightness-0 invert"}`} />
@@ -147,7 +147,7 @@ function Navbar() {
             exit={{ height: 0, opacity: 0 }}
             className="md:hidden bg-white border-b border-blue-100 overflow-hidden"
           >
-            <div className="px-6 py-3 flex flex-col gap-0.5">
+            <div className="px-4 sm:px-6 py-3 flex flex-col gap-0.5">
               {links.map((link) => (
                 <a
                   key={link.label}
@@ -184,7 +184,7 @@ function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent" />
       </div>
 
-      <motion.div style={{ y, opacity }} className="relative max-w-6xl mx-auto px-6 w-full">
+      <motion.div style={{ y, opacity }} className="relative max-w-6xl mx-auto px-4 sm:px-6 w-full">
         <div className="max-w-xl">
           <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
             <span className="inline-flex items-center gap-2 text-[12px] font-medium tracking-wide text-blue-300 uppercase">
@@ -285,8 +285,8 @@ function CountUp({ end, prefix = "", suffix = "", duration = 2 }: { end: number;
 function Stats() {
   return (
     <section className="bg-white border-y border-slate-100">
-      <div className="max-w-6xl mx-auto px-6 py-14">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-10">
           {stats.map((s, i) => (
             <FadeIn key={s.sub} delay={i * 0.06} className="text-center">
               <div className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
@@ -334,8 +334,8 @@ function Services() {
   }, []);
 
   return (
-    <section id="services" className="py-24">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="services" className="py-14 sm:py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <FadeIn>
           <SectionLabel>Who We Serve</SectionLabel>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
@@ -669,8 +669,8 @@ function AnimatedDiagram() {
 // ─── Features ────────────────────────────────────────────────────
 function Features() {
   return (
-    <section id="about" className="py-24 bg-gradient-to-b from-blue-50/50 to-white">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="about" className="py-14 sm:py-24 bg-gradient-to-b from-blue-50/50 to-white">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <FadeIn>
           <SectionLabel>Why D-Tech?</SectionLabel>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
@@ -683,7 +683,7 @@ function Features() {
 
         <div className="mt-14 grid lg:grid-cols-2 gap-6">
           <FadeIn delay={0.1}>
-            <div className="h-full p-8 rounded-2xl border border-blue-100 bg-white shadow-sm">
+            <div className="h-full p-5 sm:p-8 rounded-2xl border border-blue-100 bg-white shadow-sm">
               <div className="size-10 rounded-xl bg-blue-50 flex items-center justify-center mb-5">
                 <Activity className="size-5 text-blue-600" />
               </div>
@@ -705,7 +705,7 @@ function Features() {
           </FadeIn>
 
           <FadeIn delay={0.15}>
-            <div className="h-full p-8 rounded-2xl border border-blue-100 bg-white shadow-sm">
+            <div className="h-full p-5 sm:p-8 rounded-2xl border border-blue-100 bg-white shadow-sm">
               <div className="size-10 rounded-xl bg-blue-50 flex items-center justify-center mb-5">
                 <BarChart3 className="size-5 text-blue-600" />
               </div>
@@ -742,8 +742,8 @@ const steps = [
 
 function Process() {
   return (
-    <section className="py-24">
-      <div className="max-w-6xl mx-auto px-6">
+    <section className="py-14 sm:py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <FadeIn>
           <SectionLabel>Knowledge Hub</SectionLabel>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
@@ -772,7 +772,7 @@ function Process() {
         <FadeIn className="mt-14">
           <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/50 to-white overflow-hidden shadow-sm">
             <div className="grid lg:grid-cols-2">
-              <div className="p-8 sm:p-10">
+              <div className="p-5 sm:p-10">
                 <span className="inline-block text-[11px] font-semibold tracking-[0.15em] uppercase text-blue-600 mb-3">
                   10+ Years of Trusted Service
                 </span>
@@ -846,8 +846,8 @@ function Showcase() {
   }, []);
 
   return (
-    <section id="products" className="py-24 bg-slate-900 text-white">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="products" className="py-14 sm:py-24 bg-slate-900 text-white">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <FadeIn>
           <SectionLabel light>Our Solutions</SectionLabel>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
@@ -943,7 +943,7 @@ const partners = [
 function TrustedBy() {
   return (
     <section className="py-20 bg-gradient-to-b from-slate-50 to-white">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <FadeIn>
           <div className="text-center mb-12">
             <SectionLabel>Our Partners</SectionLabel>
@@ -987,10 +987,10 @@ function TrustedBy() {
 // ─── CTA ─────────────────────────────────────────────────────────
 function CTA() {
   return (
-    <section className="py-24">
-      <div className="max-w-6xl mx-auto px-6">
+    <section className="py-14 sm:py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <FadeIn>
-          <div className="relative rounded-3xl bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 p-10 sm:p-14 lg:p-16 text-center overflow-hidden">
+          <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 p-6 sm:p-14 lg:p-16 text-center overflow-hidden">
             <div className="absolute inset-0 opacity-10">
               <div
                 className="w-full h-full"
@@ -1034,7 +1034,7 @@ function CTA() {
 function Footer() {
   return (
     <footer id="contact" className="bg-slate-950 text-white pt-16 pb-6">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-8 pb-10">
           <div className="col-span-2">
             <div className="flex items-center gap-2 mb-3">
